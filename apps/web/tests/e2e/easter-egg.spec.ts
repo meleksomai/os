@@ -56,10 +56,25 @@ test("the sentence scratches off, line by line, to show the role", async ({
 
   await rub(page, last, 10);
   await expect(sentence).toHaveAttribute("data-state", "revealed");
-  await expect(page.locator(".flecks")).toBeAttached();
   await expect(page.locator(".scratch-canvas")).toHaveCSS("opacity", "0");
-  // The confetti clears up after itself.
-  await expect(page.locator(".flecks")).toHaveCount(0);
+});
+
+test("confetti goes up once the role is revealed, then clears", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const sentence = page.locator(".scratch-sentence");
+  await expect(sentence).toHaveAttribute("data-state", "covered");
+
+  // From the keyboard, where there are no crumbs to mistake for confetti, and
+  // watched for from before it starts: it is gone in a couple of seconds.
+  const confetti = page.locator(".flecks").waitFor({ state: "attached" });
+  await page
+    .getByRole("button", { name: "Scratch off my current role" })
+    .press("Enter");
+  await confetti;
+  await expect(sentence).toHaveAttribute("data-state", "revealed");
+  await expect(page.locator(".flecks")).toHaveCount(0, { timeout: 15_000 });
 });
 
 test("without motion, the role is revealed without confetti", async ({
