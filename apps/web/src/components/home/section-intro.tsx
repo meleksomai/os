@@ -1,5 +1,6 @@
 import { Heading1 } from "@workspace/ui/blocks/headings";
 import { useReveal } from "@workspace/ui/hooks/use-reveal";
+import { ScratchRole } from "@/components/home/scratch-role";
 import { siteConfig } from "@/config/site";
 
 export default function IntroSection() {
@@ -32,14 +33,11 @@ export default function IntroSection() {
           style={{ transitionDelay: "200ms" }}
         >
           <p className="text-muted-foreground text-xl leading-relaxed md:text-2xl lg:text-3xl">
-            I am a <span className="text-foreground"> physician</span>, and{" "}
-            <span className="text-foreground"> clinical informatician</span>. I
-            am currently the{" "}
-            <span className="text-foreground">
-              {" "}
-              chief product & technology officer
-            </span>
-            , at Froedtert Thedacare.
+            <ScratchRole>
+              I am a <span className="text-foreground"> physician</span>, and{" "}
+              <span className="text-foreground"> clinical informatician</span>.
+              I am currently
+            </ScratchRole>
           </p>
           <p className="text-muted-foreground text-xl leading-relaxed md:text-2xl lg:text-3xl">
             I work at the intersection of{" "}
