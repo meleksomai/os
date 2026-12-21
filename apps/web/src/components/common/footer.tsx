@@ -1,18 +1,11 @@
-import { useHydrated } from "@tanstack/react-router";
 import { ThemeSwitcher } from "@workspace/ui/blocks/theme-switcher";
 import { ContactForm } from "./contact-form";
 
 interface FooterProps {
-  /** The year the HTML was rendered, which for prerendered pages is the build. */
-  renderedYear: number;
+  year: number;
 }
 
-export default function Footer({ renderedYear }: FooterProps) {
-  // Hydrate with the year already in the HTML, then show the current one, so a
-  // page built last year is still right today.
-  const isHydrated = useHydrated();
-  const year = isHydrated ? new Date().getFullYear() : renderedYear;
-
+export default function Footer({ year }: FooterProps) {
   return (
     <footer className="border-border border-t py-12 sm:py-16">
       <ContactForm />
