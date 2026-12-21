@@ -15,6 +15,7 @@ import { generateSeo } from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
+  loader: () => ({ renderedYear: new Date().getFullYear() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -44,6 +45,8 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const { renderedYear } = Route.useLoaderData();
+
   return (
     <RootDocument>
       <div className="mx-auto max-w-4xl px-6 sm:px-8 lg:px-16">
@@ -51,7 +54,7 @@ function RootComponent() {
         <div className="relative bg-background text-foreground">
           <Outlet />
         </div>
-        <Footer />
+        <Footer renderedYear={renderedYear} />
       </div>
     </RootDocument>
   );
