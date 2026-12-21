@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
-    "check": "ultracite check",
+    "check": "biome check --no-errors-on-unmatched",
     "check-types": "turbo check-types",
     "ci:install": "pnpm install --frozen-lockfile",
     "dev": "turbo dev",
     "e2e": "turbo e2e",
-    "fix": "ultracite fix",
+    "fix": "biome check --write --no-errors-on-unmatched",
     "prepare": "husky",
     "syncpack": "syncpack lint",
     "syncpack:fix": "syncpack fix && syncpack format",
@@ -29,7 +29,7 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
-      "pnpm exec ultracite fix"
+      "pnpm exec biome check --write --no-errors-on-unmatched"
     ]
   },
   "packageManager": "pnpm@10.4.1",

@@ -181,6 +181,7 @@ export function ContactForm() {
             </div>
 
             {/* State: Success */}
+            {/* biome-ignore lint/a11y/useSemanticElements: <output> only allows phrasing content, and this holds block elements */}
             <div
               aria-hidden={displayState !== "success"}
               className={cn(
