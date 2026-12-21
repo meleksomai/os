@@ -10,7 +10,8 @@ jobs:
   build:
     name: Build, Linting
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.57 does not support Ubuntu 26.04, now ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: check out code

@@ -15,6 +15,8 @@ import { generateSeo } from "@/lib/seo";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
+  // Runs when the page is prerendered, so the footer year is part of the build.
+  loader: () => ({ year: new Date().getFullYear() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -44,6 +46,8 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const { year } = Route.useLoaderData();
+
   return (
     <RootDocument>
       <div className="mx-auto max-w-4xl px-6 sm:px-8 lg:px-16">
@@ -51,7 +55,7 @@ function RootComponent() {
         <div className="relative bg-background text-foreground">
           <Outlet />
         </div>
-        <Footer />
+        <Footer year={year} />
       </div>
     </RootDocument>
   );
