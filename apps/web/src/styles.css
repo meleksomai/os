@@ -172,3 +172,73 @@ pre [data-line].line--highlighted {
 .animation-delay-450 {
   animation-delay: 450ms;
 }
+
+/*
+ * Home page: a sentence that scratches off to show the current role. The cover
+ * is plain text until the canvas that stands in for it is ready.
+ */
+.scratch-sentence {
+  position: relative;
+  display: block;
+  /* Sideways rubs scratch; up and down still scrolls the page */
+  touch-action: pan-y pinch-zoom;
+}
+
+.scratch-sentence:not([data-state="revealed"]) {
+  user-select: none;
+}
+
+.scratch-sentence[data-state="covered"] .scratch-role {
+  cursor: crosshair;
+}
+
+.scratch-cover,
+.scratch-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scratch-cover {
+  inset: 0;
+}
+
+/* Wider than the text, for the letters that reach past their boxes */
+.scratch-canvas {
+  top: 0;
+  left: -0.25em;
+  width: calc(100% + 0.5em);
+  height: 100%;
+  transition: opacity 600ms ease-out;
+}
+
+.scratch-sentence[data-state="printed"] .scratch-role,
+.scratch-sentence[data-state="printed"] .scratch-canvas,
+.scratch-sentence[data-state="revealed"] .scratch-canvas,
+.scratch-sentence:not([data-state="printed"]) .scratch-cover {
+  opacity: 0;
+}
+
+.scratch-sentence:not([data-state="revealed"]) .scratch-canvas {
+  transition: none;
+}
+
+/* Crumbs and confetti, over everything */
+.flecks {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scratch-button:focus-visible + .scratch-role {
+  outline: 1px dashed var(--muted-foreground);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-canvas {
+    transition: none;
+  }
+}
