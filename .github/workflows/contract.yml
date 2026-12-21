@@ -4,7 +4,8 @@ name: Contract tests
 # thing. Pull requests never run these: PR CI is hermetic (see ci.yml).
 #
 # Required repository secrets:
-#   RESEND_API_KEY                a key scoped to contacts
+#   RESEND_API_KEY                a full-access key (a sending-only key cannot
+#                                 manage contacts)
 #   RESEND_CONTRACT_AUDIENCE_ID   the id of a Resend segment used for nothing
 #                                 else (named before Resend renamed Audiences
 #                                 to Segments); tests read it as
