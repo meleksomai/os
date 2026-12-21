@@ -8,10 +8,10 @@ export default function Footer() {
       <div className="flex flex-row items-start justify-between gap-6 sm:gap-8 lg:items-center">
         <div className="space-y-2">
           <div className="text-muted-foreground text-sm">
-            © 2025 Melek Somai. All rights reserved.
+            © Melek Somai. All rights reserved.
           </div>
           <div className="text-muted-foreground text-xs">
-            Made with focus from New York, San Francisco, and Tunis.
+            Made with focus from New York.
           </div>
         </div>
 
